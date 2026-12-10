@@ -1,0 +1,20 @@
+PROYECTO INTEGRADOR --> ARCADE
+
+Objetivo: crear una web multiplataforma de un juego de rol (en este caso ARCADE)
+·Game Master: Marco historia, NPCs y retos que los jugadores se encuentren cada partida
+·Jugadores (mínimo 1): desarrollan la historia, se enfrentan a retos (puzles, peleas...)
+
+Se juega mediante CAMPAÑAS: una campaña puede tener varias PARTIDAS
+
+En una partida hay situaciones de peleas, se solucionaran con tiradas de dados. Las tiradas de dados pueden determinar cuanto daño hace el personaje, si puede atestar un golpe critico y también determinara lo que sucede en cada ronda dependiendo del numero que toque (casilla de objeto, tubería que avanzas o retrocedes casillas, casilla de miniboss…).
+
+El objetivo de las campañas será conseguir derrotar al jefe final tras todo el camino recorrido.
+
+PAGINA
+La pagina es una web que registra las campañas y partidas del juego (un ejemplo similar a las webs para inscribirte a un partido de padel).
+La pagina deberá contener:
+Sistema de Autenticación: donde el usuario se registre o inicie sesión
+Panel de usuario (lo que ves al iniciar sesión): contendrá los distintos menús a los que tendrás acceso (calendario con horas de mis distintas partidas, mis personajes, apartado con las partidas que jugué anteriormente...) y el centro de notificaciones (un sistema de aviso entre el jugador y el Game Master)
+Gestor de personajes: aquí es donde crearas personajes para tus próximas partidas (cada personaje tendrá su ficha donde aparecerá toda su información como su vida, fuerza, poder o los objetos que el personaje pueda obtener). También se verán los personajes creados y jugados por parte del usuario con sus registros (estos se podrán modificar, eliminar y poder volver a jugar con ellos).
+Gestor de campañas: aquí tendremos un calendario interactivo en el cual aparecerán las futuras campañas y partidas del usuario. El calendario será accionable con lo que al hacer click en una campaña se verán los datos de esta. Si el usuario es un GM, este podrá crear campañas, ver en que campañas esta registrado, borrar campañas o hacer la gestión de partidas (crear, borrar y modificar partidas y listar las partidas de cada campaña). También podrá gestionar los NPCs de las distintas partidas y la de los jugadores en la campaña (añadir, borrar (con motivo) y ver la ficha de los personajes.
+Mensajes y notificaciones: habrá un menú de notificaciones el cual conectara al jugador con el GM. Se podrán enviar notificaciones de invitación a campañas la cual el usuario aceptara o rechazara, notificaciones de expulsión a jugadores y broadcasting (notificaciones generales).
