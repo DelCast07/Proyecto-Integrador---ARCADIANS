@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de usuario - RPG Manager</title>
+    <link rel="stylesheet" href="../CSS/global.css">
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+</head>
+<body>
+    <header class="cabecera">
+        <a href="dashboard.html" class="logo">Arcade RPG</a>
+        <nav class="nav-principal">
+            <a href="en-construccion.html?seccion=Personajes">Personajes</a>
+            <a href="en-construccion.html?seccion=Campañas">Campañas</a>
+            <a href="en-construccion.html?seccion=Calendario">Calendario</a>
+            <a href="en-construccion.html?seccion=Notificaciones">Notificaciones</a>
+        </nav>
+        <div class="usuario-cabecera">
+            <span class="avatar" id="avatarUsuario">?</span>
+            <button type="button" class="btn btn-secundario" id="btnCerrarSesion">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="contenido">
+        <section class="bienvenida">
+            <h1 id="saludoUsuario">Hola</h1>
+            <span class="etiqueta-rol" id="rolUsuario"></span>
+        </section>
+
+        <section>
+            <h2>Accesos rápidos</h2>
+            <div class="tarjetas-secciones">
+                <button type="button" class="tarjeta-seccion" data-seccion="Personajes">
+                    <span class="tarjeta-icono">⚔</span>
+                    <span class="tarjeta-titulo">Mis personajes</span>
+                    <span class="tarjeta-texto">Crea, edita y juega con tus PJ</span>
+                </button>
+                <button type="button" class="tarjeta-seccion" data-seccion="Campañas">
+                    <span class="tarjeta-icono">🗺</span>
+                    <span class="tarjeta-titulo">Campañas</span>
+                    <span class="tarjeta-texto">Tus campañas activas</span>
+                </button>
+                <button type="button" class="tarjeta-seccion" data-seccion="Partidas">
+                    <span class="tarjeta-icono">🎲</span>
+                    <span class="tarjeta-titulo">Partidas</span>
+                    <span class="tarjeta-texto">Juega tu próxima sesión</span>
+                </button>
+                <button type="button" class="tarjeta-seccion" data-seccion="Calendario">
+                    <span class="tarjeta-icono">📅</span>
+                    <span class="tarjeta-titulo">Calendario</span>
+                    <span class="tarjeta-texto">Partidas pasadas y futuras</span>
+                </button>
+                <button type="button" class="tarjeta-seccion" data-seccion="Notificaciones">
+                    <span class="tarjeta-icono">🔔</span>
+                    <span class="tarjeta-titulo">Notificaciones</span>
+                    <span class="tarjeta-texto">Invitaciones y avisos del GM</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="columnas">
+            <section class="bloque">
+                <h2>Próximas partidas</h2>
+                <ul class="lista-partidas" id="listaPartidas"></ul>
+            </section>
+
+            <section class="bloque">
+                <div class="bloque-cabecera">
+                    <h2>Notificaciones pendientes</h2>
+                    <a href="en-construccion.html?seccion=Notificaciones">Ver todas</a>
+                </div>
+                <ul class="lista-notificaciones" id="listaNotificaciones"></ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="pie">
+        <div>
+            <h3>Arcade RPG</h3>
+            <p>Gestión de partidas de rol</p>
+        </div>
+        <div>
+            <h3>Secciones</h3>
+            <p>Personajes · Campañas · Calendario</p>
+        </div>
+        <div>
+            <h3>Legal</h3>
+            <p>Aviso legal · Privacidad</p>
+        </div>
+        <div>
+            <h3>Grupo</h3>
+            <p>Arcadians</p>
+        </div>
+    </footer>
+
+    <script src="../JS/dashboard.js"></script>
+</body>
+</html>

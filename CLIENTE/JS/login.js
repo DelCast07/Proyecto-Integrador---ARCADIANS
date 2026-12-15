@@ -38,6 +38,7 @@ formLogin.addEventListener("submit", (event) => {
         mensajeLogin.textContent = respuesta.mensaje;
         if (respuesta.ok) {
             sessionStorage.setItem("usuario", JSON.stringify(respuesta.usuario));
+            window.location.href = "dashboard.html";
         }
     })
     .catch((error) => {
