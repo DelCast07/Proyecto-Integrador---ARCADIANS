@@ -9,27 +9,14 @@ formRecuperar.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const email = document.getElementById("emailRecuperar").value.trim();
-    const nuevaPassword = document.getElementById("nuevaPassword").value.trim();
-    const confirmarPassword = document.getElementById("confirmarPassword").value.trim();
 
     if (!emailEsValido(email)) {
         mensajeRecuperar.textContent = "Introduce un correo electrónico válido.";
         return;
     }
 
-    if (nuevaPassword.length < 4) {
-        mensajeRecuperar.textContent = "La nueva contraseña debe tener al menos 4 caracteres.";
-        return;
-    }
-
-    if (nuevaPassword !== confirmarPassword) {
-        mensajeRecuperar.textContent = "Las contraseñas no coinciden.";
-        return;
-    }
-
     const datos = {
-        email: email,
-        nuevaPassword: nuevaPassword
+        email: email
     };
 
     fetch("../../SERVIDOR/PUBLIC/API/recuperar.php", {

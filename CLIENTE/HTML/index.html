@@ -3,23 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RPG Manager - Arcadians</title>
+    <title>Arcade RPG - Arcadians</title>
     <link rel="stylesheet" href="../CSS/global.css">
     <link rel="stylesheet" href="../CSS/landing.css">
 </head>
 <body>
-    <header>
-        <h1>RPG Manager</h1>
-        <nav>
-            <button type="button" id="btnLogin">Iniciar sesión</button>
+    <header class="topbar">
+        <div class="marca">
+            <div class="hueco-imagen logo-hueco">imagen1</div>
+            <span>ARCADE RPG</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#caracteristicas">Características</a>
+            <a href="#como-funciona">Cómo funciona</a>
+            <button type="button" id="btnLogin" class="btn-nav-login">Iniciar sesión</button>
+            <button type="button" id="btnRegistro" class="btn-nav-registro">Registrarse</button>
         </nav>
     </header>
+
     <main>
-        <section>
-            <h2>Gestión de personajes y partidas</h2>
-            <p>Plataforma arcade de gestión de rol.</p>
+        <section class="hero">
+            <div>
+                <span class="etiqueta-seccion hero-tag">TU MESA DE ROL, EN LÍNEA</span>
+                <h1>Gestiona tus partidas de rol</h1>
+                <p>Crea personajes, organiza campañas y reúne a tu grupo. Todo en un mismo lugar, con alma de arcade.</p>
+                <button type="button" id="btnHeroRegistro" class="btn-primario">Crea tu cuenta gratis →</button>
+            </div>
+            <div class="hueco-imagen hero-media">imagen2</div>
+        </section>
+
+        <section id="caracteristicas" class="seccion-herramientas">
+            <div class="cabecera-herramientas">
+                <h2>Tu partida, a punto</h2>
+                <span class="etiqueta-seccion">01 / HERRAMIENTAS</span>
+            </div>
+            <div class="grid-tarjetas">
+                <article class="tarjeta">
+                    <div class="hueco-imagen tarjeta-img">imagen3</div>
+                    <div class="tarjeta-titulo-fila">
+                        <h3>Personajes</h3>
+                        <span class="num-tarjeta">01</span>
+                    </div>
+                    <p>Crea fichas y mantén sus datos a mano.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="hueco-imagen tarjeta-img">imagen4</div>
+                    <div class="tarjeta-titulo-fila">
+                        <h3>Campañas</h3>
+                        <span class="num-tarjeta">02</span>
+                    </div>
+                    <p>Organiza sesiones y guarda tus notas.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="hueco-imagen tarjeta-img">imagen5</div>
+                    <div class="tarjeta-titulo-fila">
+                        <h3>Notificaciones</h3>
+                        <span class="num-tarjeta">03</span>
+                    </div>
+                    <p>No te pierdas la próxima sesión.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="como-funciona" class="seccion-niveles">
+            <div class="fila-nivel">
+                <div class="hueco-imagen nivel-img">imagen6</div>
+                <div class="nivel-texto">
+                    <span class="etiqueta-seccion">NIVEL 01</span>
+                    <h2>Crea tus Personajes</h2>
+                    <p>Dales un nombre, guarda su historia y consulta sus fichas cuando la aventura se ponga difícil.</p>
+                </div>
+            </div>
+            <div class="fila-nivel">
+                <div class="nivel-texto">
+                    <span class="etiqueta-seccion">NIVEL 02</span>
+                    <h2>Organiza sesiones como GM</h2>
+                    <p>Prepara la siguiente sesión, reúne a tu grupo y retoma la historia justo donde la dejaron.</p>
+                </div>
+                <div class="hueco-imagen nivel-img">imagen7</div>
+            </div>
         </section>
     </main>
+
+    <footer class="footer-landing">
+        <div>
+            <h4>Arcade RPG</h4>
+            <p>Tu mesa de rol, en línea.</p>
+        </div>
+        <div>
+            <h4>Secciones</h4>
+            <ul>
+                <li><a href="#caracteristicas">Características</a></li>
+                <li><a href="#como-funciona">Cómo funciona</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="#">Privacidad</a></li>
+                <li><a href="#">Términos</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Grupo</h4>
+            <ul>
+                <li><a href="#">Comunidad</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+    </footer>
+
     <script src="../JS/landing.js"></script>
 </body>
 </html>

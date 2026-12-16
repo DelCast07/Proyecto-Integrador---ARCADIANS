@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+    --bg-crema: #F3F0E1;
+    --bg-oscuro: #1C1A13;
+    --rojo-arcade: #9B2915;
+    --rojo-hover: #7D2010;
+    --verde-petroleo: #2C5E63;
+    --verde-hover: #21484C;
+    --texto-oscuro: #1C1A13;
+    --texto-claro: #F3F0E1;
+    --borde-input: #5C8385;
+    --fuente-pixel: 'Press Start 2P', monospace;
+    --fuente-texto: 'Space Grotesk', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-crema);
+    color: var(--texto-oscuro);
+    font-family: var(--fuente-texto);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.etiqueta-seccion {
+    font-family: var(--fuente-pixel);
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: var(--verde-petroleo);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.btn-primario {
+    background-color: var(--rojo-arcade);
+    color: var(--texto-claro);
+    border: none;
+    padding: 14px 24px;
+    font-family: var(--fuente-texto);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primario:hover {
+    background-color: var(--rojo-hover);
+}
+
+.hueco-imagen {
+    border: 2px dashed var(--borde-input);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fuente-pixel);
+    font-size: 0.75rem;
+    color: var(--borde-input);
+    background-color: rgba(44, 94, 99, 0.08);
+    text-align: center;
+    padding: 10px;
+}
+
+.mensaje-estado {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--rojo-arcade);
+    min-height: 20px;
+}
