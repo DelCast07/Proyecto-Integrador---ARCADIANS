@@ -3,49 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>En construcción - RPG Manager</title>
+    <title>En construcción - Arcade RPG</title>
     <link rel="stylesheet" href="../CSS/global.css">
+    <link rel="stylesheet" href="../CSS/landing.css">
     <link rel="stylesheet" href="../CSS/dashboard.css">
 </head>
 <body>
-    <header class="cabecera">
-        <a href="dashboard.html" class="logo">Arcade RPG</a>
-        <nav class="nav-principal">
+    <header class="topbar">
+        <a href="dashboard.html" class="marca">
+            <div class="hueco-imagen logo-hueco">imagen1</div>
+            <span>ARCADE RPG</span>
+        </a>
+        <nav class="nav-links">
             <a href="en-construccion.html?seccion=Personajes">Personajes</a>
             <a href="en-construccion.html?seccion=Campañas">Campañas</a>
             <a href="en-construccion.html?seccion=Calendario">Calendario</a>
             <a href="en-construccion.html?seccion=Notificaciones">Notificaciones</a>
+            <a href="dashboard.html" class="btn-nav-login">Volver al panel</a>
         </nav>
-        <div class="usuario-cabecera">
-            <a href="dashboard.html" class="btn btn-secundario">Volver al panel</a>
-        </div>
     </header>
 
-    <main class="contenido construccion">
-        <p class="construccion-pixel">GAME OVER?</p>
-        <h1 id="tituloSeccion">Sección en construcción</h1>
-        <p>Nuestros herreros están forjando esta zona del mapa.<br>
-           Vuelve en el próximo nivel... ¡o inserta otra moneda!</p>
-        <p class="construccion-moneda">INSERT COIN ▶</p>
-        <a href="dashboard.html" class="btn">Volver al panel</a>
+    <main class="construccion">
+        <div class="construccion-pantalla">
+            <span class="etiqueta-seccion">NIVEL BLOQUEADO</span>
+            <p class="construccion-pixel">GAME OVER?</p>
+            <h1 id="tituloSeccion">Sección en construcción</h1>
+            <p>Nuestros herreros están forjando esta zona del mapa.<br>
+               Vuelve en el próximo nivel... ¡o inserta otra moneda!</p>
+            <p class="construccion-moneda">INSERT COIN ▶</p>
+            <a href="dashboard.html" class="btn-primario">← Volver al panel</a>
+        </div>
     </main>
 
-    <footer class="pie">
+    <footer class="footer-landing">
         <div>
-            <h3>Arcade RPG</h3>
-            <p>Gestión de partidas de rol</p>
+            <h4>Arcade RPG</h4>
+            <p>Tu mesa de rol, en línea.</p>
         </div>
         <div>
-            <h3>Secciones</h3>
-            <p>Personajes · Campañas · Calendario</p>
+            <h4>Secciones</h4>
+            <ul>
+                <li><a href="en-construccion.html?seccion=Personajes">Personajes</a></li>
+                <li><a href="en-construccion.html?seccion=Campañas">Campañas</a></li>
+            </ul>
         </div>
         <div>
-            <h3>Legal</h3>
-            <p>Aviso legal · Privacidad</p>
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="#">Privacidad</a></li>
+                <li><a href="#">Términos</a></li>
+            </ul>
         </div>
         <div>
-            <h3>Grupo</h3>
-            <p>Arcadians</p>
+            <h4>Grupo</h4>
+            <ul>
+                <li><a href="#">Comunidad</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
         </div>
     </footer>
 

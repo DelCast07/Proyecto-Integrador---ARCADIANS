@@ -46,6 +46,8 @@ formLogin.addEventListener("submit", (event) => {
         mensajeLogin.textContent = respuesta.mensaje;
         if (respuesta.ok) {
             sessionStorage.setItem("usuario", JSON.stringify(respuesta.usuario));
+            // Login correcto: vamos al panel de usuario
+            window.location.href = "dashboard.html";
         }
     })
     .catch((error) => {

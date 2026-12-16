@@ -38,7 +38,7 @@ if (usuario.rol === "master") {
 
 // ===== 4. Botones de las tarjetas: llevan a cada sección =====
 // Las secciones que aún no existen van a la página "En construcción".
-const tarjetas = document.querySelectorAll(".tarjeta-seccion");
+const tarjetas = document.querySelectorAll(".tarjeta-acceso");
 
 tarjetas.forEach((tarjeta) => {
     tarjeta.addEventListener("click", () => {
