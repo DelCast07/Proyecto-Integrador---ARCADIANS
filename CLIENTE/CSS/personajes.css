@@ -1,0 +1,268 @@
+/* =========================================================
+   Listado y formulario de personajes
+   Usa las variables de global.css y reutiliza
+   topbar/footer (landing.css) y campos (auth.css).
+   ========================================================= */
+
+.pagina-personajes {
+    padding: 48px 6% 72px;
+}
+
+/* ===== Cabecera de la página: título + botón Crear PJ ===== */
+.cabecera-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.pagina-personajes h1 {
+    font-family: var(--fuente-pixel);
+    font-size: 1.6rem;
+    line-height: 1.35;
+}
+
+/* ===== Listado: tarjetas ===== */
+.grid-personajes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.tarjeta-personaje {
+    border: 2px solid var(--bg-oscuro);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 6px 6px 0 var(--verde-petroleo);
+    background-color: var(--bg-crema);
+}
+
+.personaje-imagen {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
+
+.personaje-sin-imagen {
+    background-color: var(--verde-petroleo);
+    color: var(--texto-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fuente-pixel);
+    font-size: 2.4rem;
+}
+
+.tarjeta-personaje:nth-child(even) .personaje-sin-imagen {
+    background-color: var(--rojo-arcade);
+}
+
+.tarjeta-personaje h2 {
+    font-family: var(--fuente-pixel);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.personaje-subtitulo {
+    font-size: 0.9rem;
+}
+
+.personaje-stats {
+    font-size: 0.85rem;
+    color: var(--verde-petroleo);
+    font-weight: 700;
+}
+
+.personaje-acciones {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-editar {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    background-color: var(--bg-oscuro);
+    color: var(--texto-claro);
+    font-weight: 700;
+}
+
+.btn-editar:hover {
+    background-color: var(--verde-petroleo);
+}
+
+.btn-borrar {
+    width: 42px;
+    border: 2px solid var(--rojo-arcade);
+    background-color: transparent;
+    color: var(--rojo-arcade);
+    font-family: var(--fuente-pixel);
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.btn-borrar:hover {
+    background-color: var(--rojo-arcade);
+    color: var(--texto-claro);
+}
+
+/* Tarjeta punteada "+ Nuevo PJ" (como en el wireframe) */
+.tarjeta-nuevo {
+    border: 2px dashed var(--borde-input);
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tarjeta-nuevo:hover {
+    background-color: rgba(44, 94, 99, 0.08);
+}
+
+/* ===== Formulario ===== */
+.cabecera-form {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.form-personaje {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.columna-avatar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vista-avatar {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 2px solid var(--bg-oscuro);
+    background-color: #d9d9d9; /* gris, como el hueco de imagen del wireframe */
+    background-size: cover;
+    background-position: center;
+    color: #6b6b6b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fuente-pixel);
+    font-size: 3rem;
+    box-shadow: 6px 6px 0 var(--rojo-arcade);
+}
+
+.btn-avatar {
+    background-color: var(--bg-oscuro);
+    color: var(--texto-claro);
+    text-align: center;
+    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-avatar:hover {
+    background-color: var(--verde-petroleo);
+}
+
+.ayuda-campo {
+    font-size: 0.8rem;
+    color: var(--verde-petroleo);
+    word-break: break-all;
+}
+
+.columna-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.columna-datos fieldset {
+    border: 1px solid var(--borde-input);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.columna-datos legend {
+    font-family: var(--fuente-pixel);
+    font-size: 0.6rem;
+    color: var(--verde-petroleo);
+    padding: 0 8px;
+    text-transform: uppercase;
+}
+
+.fila-triple {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+/* select y textarea con el mismo aspecto que los input de auth.css */
+.campo-grupo select,
+.campo-grupo textarea {
+    background-color: transparent;
+    border: 1px solid var(--borde-input);
+    padding: 12px 14px;
+    font-family: var(--fuente-texto);
+    font-size: 0.95rem;
+    color: var(--texto-oscuro);
+    width: 100%;
+}
+
+.campo-grupo textarea {
+    resize: vertical;
+}
+
+/* Campo con error */
+.campo-error {
+    border: 2px solid var(--rojo-arcade) !important;
+    background-color: rgba(155, 41, 21, 0.06) !important;
+}
+
+.botones-form {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-cancelar {
+    padding: 14px 24px;
+    border: 2px solid var(--bg-oscuro);
+    font-weight: 700;
+}
+
+.btn-cancelar:hover {
+    background-color: rgba(28, 26, 19, 0.08);
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 850px) {
+    .form-personaje {
+        grid-template-columns: 1fr;
+    }
+
+    .columna-avatar {
+        max-width: 260px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .fila-triple {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pagina-personajes h1 {
+        font-size: 1.2rem;
+    }
+}

@@ -37,13 +37,22 @@ if (usuario.rol === "master") {
 }
 
 // ===== 4. Botones de las tarjetas: llevan a cada sección =====
-// Las secciones que aún no existen van a la página "En construcción".
+// Las secciones que ya existen tienen su página aquí.
+// Las que aún no existen van a la página "En construcción".
+const paginasHechas = {
+    Personajes: "personajes.html"
+};
+
 const tarjetas = document.querySelectorAll(".tarjeta-acceso");
 
 tarjetas.forEach((tarjeta) => {
     tarjeta.addEventListener("click", () => {
         const seccion = tarjeta.dataset.seccion;
-        window.location.href = "en-construccion.html?seccion=" + encodeURIComponent(seccion);
+        if (paginasHechas[seccion]) {
+            window.location.href = paginasHechas[seccion];
+        } else {
+            window.location.href = "en-construccion.html?seccion=" + encodeURIComponent(seccion);
+        }
     });
 });
 

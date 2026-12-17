@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personaje - Arcade RPG</title>
+    <link rel="stylesheet" href="../CSS/global.css">
+    <link rel="stylesheet" href="../CSS/landing.css">
+    <link rel="stylesheet" href="../CSS/auth.css">
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+    <link rel="stylesheet" href="../CSS/personajes.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="dashboard.html" class="marca">
+            <div class="hueco-imagen logo-hueco">imagen1</div>
+            <span>ARCADE RPG</span>
+        </a>
+        <nav class="nav-links">
+            <a href="personajes.html">Personajes</a>
+            <a href="en-construccion.html?seccion=Campañas">Campañas</a>
+            <a href="en-construccion.html?seccion=Calendario">Calendario</a>
+            <a href="en-construccion.html?seccion=Notificaciones">Notificaciones</a>
+            <a href="dashboard.html" class="btn-nav-login">Volver al panel</a>
+        </nav>
+    </header>
+
+    <main class="pagina-personajes">
+        <a href="personajes.html" class="enlace-volver">← Volver a mis personajes</a>
+        <div class="cabecera-form">
+            <span class="etiqueta-seccion" id="etiquetaForm">PERSONAJES / NUEVO</span>
+            <h1 id="tituloForm">Crear personaje</h1>
+        </div>
+
+        <form id="formPersonaje" class="form-personaje" novalidate>
+            <!-- Columna izquierda: avatar -->
+            <div class="columna-avatar">
+                <div class="vista-avatar" id="vistaAvatar">?</div>
+                <label for="imagen" class="btn-avatar">Subir avatar</label>
+                <input type="file" id="imagen" name="imagen" accept="image/png, image/jpeg, image/webp" hidden>
+                <p class="ayuda-campo" id="nombreImagen">PNG, JPG o WEBP. Máximo 2 MB.</p>
+            </div>
+
+            <!-- Columna derecha: datos -->
+            <div class="columna-datos">
+                <fieldset>
+                    <legend>Datos básicos</legend>
+                    <div class="campo-grupo">
+                        <label for="nombre">Nombre del personaje *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Kael el Guerrero" maxlength="30">
+                    </div>
+                    <div class="fila-doble">
+                        <div class="campo-grupo">
+                            <label for="raza">Raza *</label>
+                            <select id="raza" name="raza">
+                                <option value="">Elige una raza</option>
+                                <option>Humano</option>
+                                <option>Elfo</option>
+                                <option>Enano</option>
+                                <option>Mediano</option>
+                                <option>Gnomo</option>
+                                <option>Orco</option>
+                            </select>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="clase">Clase *</label>
+                            <select id="clase" name="clase">
+                                <option value="">Elige una clase</option>
+                                <option>Guerrero</option>
+                                <option>Mago</option>
+                                <option>Pícaro</option>
+                                <option>Clérigo</option>
+                                <option>Explorador</option>
+                                <option>Bardo</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Niveles</legend>
+                    <div class="fila-triple">
+                        <div class="campo-grupo">
+                            <label for="nivel">Nivel * (1-20)</label>
+                            <input type="number" id="nivel" name="nivel" min="1" max="20" value="1">
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="vida">Vida (PV) * (1-999)</label>
+                            <input type="number" id="vida" name="vida" min="1" max="999" value="10">
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="resistencia">Resistencia * (0-999)</label>
+                            <input type="number" id="resistencia" name="resistencia" min="0" max="999" value="10">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Características (1-20)</legend>
+                    <div class="fila-triple">
+                        <div class="campo-grupo">
+                            <label for="fuerza">Fuerza</label>
+                            <input type="number" id="fuerza" class="caracteristica" min="1" max="20" value="10">
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="destreza">Destreza</label>
+                            <input type="number" id="destreza" class="caracteristica" min="1" max="20" value="10">
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="constitucion">Constitución</label>
+                            <input type="number" id="constitucion" class="caracteristica" min="1" max="20" value="10">
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="inteligencia">Inteligencia</label>
+                            <input type="number" id="inteligencia" class="caracteristica" min="1" max="20" value="10">
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="sabiduria">Sabiduría</label>
+                            <input type="number" id="sabiduria" class="caracteristica" min="1" max="20" value="10">
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="carisma">Carisma</label>
+                            <input type="number" id="carisma" class="caracteristica" min="1" max="20" value="10">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Habilidades e inventario</legend>
+                    <div class="campo-grupo">
+                        <label for="habilidades">Habilidades (separadas por comas)</label>
+                        <input type="text" id="habilidades" name="habilidades" placeholder="Ej: Sigilo, Percepción">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="inventario">Inventario (separado por comas)</label>
+                        <input type="text" id="inventario" name="inventario" placeholder="Ej: Espada larga, Poción de curación">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Historia y notas</legend>
+                    <div class="campo-grupo">
+                        <label for="historia">Historia del personaje (máx. 500 caracteres)</label>
+                        <textarea id="historia" name="historia" rows="4" maxlength="500" placeholder="¿De dónde viene tu personaje?"></textarea>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="notasCampana">Enlace a las notas de campaña</label>
+                        <input type="url" id="notasCampana" name="notasCampana" placeholder="https://docs.google.com/...">
+                    </div>
+                </fieldset>
+
+                <p class="mensaje-estado" id="mensajeForm"></p>
+
+                <div class="botones-form">
+                    <a href="personajes.html" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-primario" id="btnGuardar">Guardar PJ</button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <footer class="footer-landing">
+        <div>
+            <h4>Arcade RPG</h4>
+            <p>Tu mesa de rol, en línea.</p>
+        </div>
+        <div>
+            <h4>Secciones</h4>
+            <ul>
+                <li><a href="personajes.html">Personajes</a></li>
+                <li><a href="en-construccion.html?seccion=Campañas">Campañas</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="#">Privacidad</a></li>
+                <li><a href="#">Términos</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Grupo</h4>
+            <ul>
+                <li><a href="#">Comunidad</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="../JS/personajes-datos.js"></script>
+    <script src="../JS/personaje-form.js"></script>
+</body>
+</html>
