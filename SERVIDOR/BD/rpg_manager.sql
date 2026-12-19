@@ -81,3 +81,112 @@ CREATE TABLE PJ_OBJETO (
     FOREIGN KEY (id_objeto) REFERENCES OBJETO(id_objeto)
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS CAMPANA (
+    id_campana INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100) NOT NULL,
+    tematica VARCHAR(60) NOT NULL DEFAULT 'Arcade Retro',
+    sistema VARCHAR(60) NOT NULL,
+    ambientacion TEXT NULL,
+    color_calendario VARCHAR(7) NOT NULL DEFAULT '#3B82F6',
+    estado ENUM('activa', 'terminada') NOT NULL DEFAULT 'activa',
+    fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_gm INT UNSIGNED NOT NULL,
+    FOREIGN KEY (id_gm) REFERENCES USUARIO(id_usuario)
+        ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS NOTA (
+    id_nota INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100) NOT NULL,
+    contenido TEXT NULL,
+    enlace_externo VARCHAR(255) NULL,
+    fecha_actualizacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+    id_pj INT UNSIGNED NOT NULL,
+    id_campana INT UNSIGNED NULL,
+    FOREIGN KEY (id_pj) REFERENCES PERSONAJE_JUGABLE(id_pj)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (id_campana) REFERENCES CAMPANA(id_campana)
+        ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS PARTICIPACION (
+    id_participacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    estado ENUM('activo', 'expulsado', 'abandonado') NOT NULL DEFAULT 'activo',
+    motivo_expulsion TEXT NULL,
+    fecha_union DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_usuario INT UNSIGNED NOT NULL,
+    id_campana INT UNSIGNED NOT NULL,
+    id_pj INT UNSIGNED NULL,
+    UNIQUE KEY uk_participacion_usuario_campana (id_usuario, id_campana),
+    FOREIGN KEY (id_usuario) REFERENCES USUARIO(id_usuario)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (id_campana) REFERENCES CAMPANA(id_campana)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (id_pj) REFERENCES PERSONAJE_JUGABLE(id_pj)
+        ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS PARTIDA (
+    id_partida INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    numero_sesion SMALLINT UNSIGNED NOT NULL,
+    fecha DATE NOT NULL,
+    hora TIME NOT NULL,
+    ubicacion VARCHAR(150) NOT NULL,
+    notas_sesion TEXT NULL,
+    id_campana INT UNSIGNED NOT NULL,
+    UNIQUE KEY uk_partida_campana_sesion (id_campana, numero_sesion),
+    INDEX idx_partida_fecha (fecha),
+    FOREIGN KEY (id_campana) REFERENCES CAMPANA(id_campana)
+        ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS NPC (
+    id_npc INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    descripcion TEXT NULL,
+    mision TEXT NULL,
+    puntos_vida INT UNSIGNED NOT NULL DEFAULT 5,
+    puntos_resistencia INT UNSIGNED NOT NULL DEFAULT 5,
+    id_campana INT UNSIGNED NOT NULL,
+    FOREIGN KEY (id_campana) REFERENCES CAMPANA(id_campana)
+        ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS INVITACION (
+    id_invitacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    estado ENUM('pendiente', 'aceptada', 'rechazada') NOT NULL DEFAULT 'pendiente',
+    mensaje TEXT NULL,
+    fecha_envio DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_respuesta DATETIME NULL,
+    id_campana INT UNSIGNED NOT NULL,
+    id_gm INT UNSIGNED NOT NULL,
+    id_jugador INT UNSIGNED NOT NULL,
+    INDEX idx_invitacion_jugador_estado (id_jugador, estado),
+    FOREIGN KEY (id_campana) REFERENCES CAMPANA(id_campana)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (id_gm) REFERENCES USUARIO(id_usuario)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (id_jugador) REFERENCES USUARIO(id_usuario)
+        ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS NOTIFICACION (
+    id_notificacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    tipo ENUM('invitacion', 'expulsion', 'broadcast', 'sistema') NOT NULL DEFAULT 'sistema',
+    titulo VARCHAR(120) NOT NULL,
+    mensaje TEXT NOT NULL,
+    leida BOOLEAN NOT NULL DEFAULT FALSE,
+    fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_destinatario INT UNSIGNED NOT NULL,
+    id_remitente INT UNSIGNED NULL,
+    id_campana INT UNSIGNED NULL,
+    INDEX idx_notificacion_dest_leida (id_destinatario, leida),
+    FOREIGN KEY (id_destinatario) REFERENCES USUARIO(id_usuario)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (id_remitente) REFERENCES USUARIO(id_usuario)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    FOREIGN KEY (id_campana) REFERENCES CAMPANA(id_campana)
+        ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB;
