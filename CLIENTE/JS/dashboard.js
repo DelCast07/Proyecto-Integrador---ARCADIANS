@@ -8,7 +8,7 @@ if (usuarioGuardado === null) {
 }
 
 // Mientras redirige, usamos un usuario vacío para que el resto del código no falle
-const usuario = JSON.parse(usuarioGuardado) || { nombre: "Invitado", rol: "jugador" };
+const usuario = JSON.parse(usuarioGuardado) || { nombre_usuario: "Invitado", rol: "jugador" };
 
 // ===== 2. Datos de prueba =====
 // Todavía no hay servidor para partidas y notificaciones,
@@ -26,11 +26,11 @@ const datosDashboard = {
 };
 
 // ===== 3. Mostrar los datos del usuario =====
-document.getElementById("saludoUsuario").textContent = "Hola, " + usuario.nombre;
-document.getElementById("avatarUsuario").textContent = usuario.nombre.charAt(0).toUpperCase();
+document.getElementById("saludoUsuario").textContent = "Hola, " + usuario.nombre_usuario;
+document.getElementById("avatarUsuario").textContent = usuario.nombre_usuario.charAt(0).toUpperCase();
 
 const rolUsuario = document.getElementById("rolUsuario");
-if (usuario.rol === "master") {
+if (usuario.rol === "gm") {
     rolUsuario.textContent = "Game Master";
 } else {
     rolUsuario.textContent = "Jugador";
@@ -109,6 +109,11 @@ if (datosDashboard.notificaciones.length === 0) {
 
 // ===== 7. Cerrar sesión =====
 document.getElementById("btnCerrarSesion").addEventListener("click", () => {
-    sessionStorage.removeItem("usuario");
-    window.location.href = "login.html";
+    fetch("../../SERVIDOR/PUBLIC/API/logout.php", {
+        method: "POST"
+    })
+    .finally(() => {
+        sessionStorage.removeItem("usuario");
+        window.location.href = "login.html";
+    });
 });

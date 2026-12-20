@@ -4,6 +4,7 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
     echo json_encode([
         'ok' => false,
         'mensaje' => 'Método no permitido.'
@@ -20,6 +21,7 @@ $email = trim($datos['email'] ?? '');
 $password = trim($datos['password'] ?? '');
 
 if ($nombre === '' || $apellidos === '') {
+    http_response_code(400);
     echo json_encode([
         'ok' => false,
         'mensaje' => 'Nombre y apellidos son obligatorios.'
@@ -28,6 +30,7 @@ if ($nombre === '' || $apellidos === '') {
 }
 
 if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    http_response_code(400);
     echo json_encode([
         'ok' => false,
         'mensaje' => 'El correo electrónico no es válido.'
@@ -36,6 +39,7 @@ if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 if (strlen($password) < 4) {
+    http_response_code(400);
     echo json_encode([
         'ok' => false,
         'mensaje' => 'La contraseña debe tener al menos 4 caracteres.'
@@ -43,20 +47,43 @@ if (strlen($password) < 4) {
     exit;
 }
 
-$emailsExistentes = [
-    'player1@arcadians.com',
-    'master@arcadians.com'
-];
+require_once __DIR__ . '/conexion.php';
 
-if (in_array($email, $emailsExistentes, true)) {
+try {
+    $sqlExiste = "SELECT id_usuario FROM USUARIO WHERE email = :email LIMIT 1";
+    $stmtExiste = $pdo->prepare($sqlExiste);
+    $stmtExiste->execute(['email' => $email]);
+
+    if ($stmtExiste->fetch()) {
+        http_response_code(409);
+        echo json_encode([
+            'ok' => false,
+            'mensaje' => 'Ya existe una cuenta registrada con ese correo.'
+        ]);
+        exit;
+    }
+
+    $nombreUsuario = $nombre . ' ' . $apellidos;
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+    $sqlInsert = "INSERT INTO USUARIO (nombre_usuario, email, password_hash, rol)
+                  VALUES (:nombre_usuario, :email, :password_hash, 'jugador')";
+    $stmtInsert = $pdo->prepare($sqlInsert);
+    $stmtInsert->execute([
+        'nombre_usuario' => $nombreUsuario,
+        'email' => $email,
+        'password_hash' => $passwordHash
+    ]);
+
+    http_response_code(201);
+    echo json_encode([
+        'ok' => true,
+        'mensaje' => 'Usuario registrado correctamente para ' . $nombreUsuario . '.'
+    ]);
+} catch (PDOException $e) {
+    http_response_code(500);
     echo json_encode([
         'ok' => false,
-        'mensaje' => 'Ya existe una cuenta registrada con ese correo.'
+        'mensaje' => 'Error al registrar el usuario en la base de datos.'
     ]);
-    exit;
 }
-
-echo json_encode([
-    'ok' => true,
-    'mensaje' => 'Registro simulado correcto para ' . $nombre . ' ' . $apellidos . '.'
-]);
